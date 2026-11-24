@@ -217,28 +217,32 @@ function dataVisualisation(event) {
 }
 
 function addInventaire(event) {
-    // max 13 cheveaux et pas déjà dans la liste
-    if ((courseListe.length) <= 8 && !(courseListe.includes(this.id))) {
+    // max 8 cheveaux et pas déjà dans la liste
+    if ((courseListe.length) <= 13 && !(courseListe.includes(this.id))) {
         courseListe.push(this.id);
         gestionInventaire();
     }
 }
 
 function removeInventaire(event) {
-
+    const index = courseListe.indexOf(this.dataset.id);
+    if (index !== -1) {
+        courseListe.splice(index, 1);
+        document.querySelector(`#inventaire>.character:nth-child(${index + 1})`).remove();
+    }
 }
 
 function gestionInventaire() {
-    var div = document.createElement("div");
+    inventaire.innerHTML = ""; // on vide puis on reconstruit depuis le tableau
 
-    if (courseListe.length > 0) {
-        courseListe.forEach(e => {
-            div.classList.add("character");
-            div.style.backgroundImage = `url('${characterInfo[idCharacter(e)]["sns_icon"]}')`;
-            document.querySelector("#inventaire").appendChild(div);
-            // console.log(div);
-        });
-    }
+    courseListe.forEach(e => {
+        const div = document.createElement("div");
+        div.classList.add("character");
+        div.dataset.id = e;
+        div.style.backgroundImage = `url('${characterInfo[idCharacter(e)]["sns_icon"]}')`;
+        div.addEventListener("click", removeInventaire);
+        inventaire.appendChild(div);
+    });
 }
 
 // retourne l'index du personnage à partir de l'ID

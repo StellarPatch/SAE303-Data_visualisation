@@ -78,11 +78,12 @@ img {
 
     h1 {
         font-family: UDK;
-        font-size: 24px;
+        font-size: 18px;
         color: white;
         position: absolute;
         top: 0;
         margin-left: 32px;
+        display: block
     }
 
     .content {
@@ -104,8 +105,8 @@ img {
     }
 
     .character{
-        height: 4vw;
-        width: 4vw;
+        height: calc(20vw / 5 - 2px);
+        width: calc(20vw / 5 - 2px);
         /* background-image: url("https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d062be63cff04d7b861e3f735c9b0ae0/admiregroove_icon.png"); */
         background-size: 100%;
         background-position: center;
@@ -123,6 +124,22 @@ img {
     transform: translateX(0%);
 }
 
+#previousImg{
+    pointer-events: none;
+
+    background: url(../img/UmaIllustration/agnestachyon.webp);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 80%;
+
+    width: 25vw;
+    height: 67vh;
+
+    position: absolute;
+    bottom: 0;
+    left: 20vw;
+}
+
 #inventaire{
     position: fixed;
     top: 15vh;
@@ -133,6 +150,7 @@ img {
     padding: 16px 0;
 
     background: rgba(0, 0, 0, 0.5);
+    border: #77EF96 1px solid;
     border-radius: 16px;
 
     display: flex;
@@ -152,7 +170,11 @@ img {
         background-position: center;
         background-repeat: no-repeat;
         border-radius: 4px;
-        animation: spawn 1s ease;
+        /* animation: spawn 1s ease; */
+    }
+
+    .character:hover{
+        border: red 1px solid;
     }
 }
 
@@ -187,6 +209,19 @@ img {
     .selectionner {
         background: rgb(86, 253, 91);
     }
+}
+
+footer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 192px;
+    background-image: url("../img/assets/rails.png");
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: top;
+    z-index: -1;
 }
 
 .transition {

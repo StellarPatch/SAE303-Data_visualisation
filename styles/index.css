@@ -1,8 +1,8 @@
-html{
+html {
     cursor: none;
 }
 
-body{
+body {
     margin: 0;
     background: url(../img/background/DesktopStadium.png);
     background-size: 128%;
@@ -12,17 +12,17 @@ body{
     transition: 2s;
 }
 
-body.fade{
+body.fade {
     background-image: url(../img/background/DesktopStadium.png);
     opacity: 1;
 }
 
-img{
+img {
     height: auto;
     width: 100%;
 }
 
-.version{
+.version {
     position: absolute;
     top: 16px;
     left: 16px;
@@ -30,18 +30,34 @@ img{
     font-family: genos;
 }
 
-main{
+main {
     display: flex;
     flex-direction: column;
     gap: 24px;
 
-    .logo{
+    section {
         margin: auto;
-        margin-top: 64vh;
+        margin-top: 44vh;
+        color: white;
+        font-family: genos;
+
+        div {
+            text-align: center;
+            background: rgba(0, 0, 0, 60%);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: white 1px solid;
+        }
+    }
+
+
+    .logo {
+        margin: auto;
+        margin-top: 32px;
         width: 33vw;
     }
 
-    .login{
+    .login {
         color: white;
         text-align: center;
         font-family: genos;
@@ -49,7 +65,7 @@ main{
     }
 }
 
-.transition{
+.transition {
     position: fixed;
     top: 0;
     left: -100%;
@@ -61,7 +77,7 @@ main{
     display: flex;
     flex-direction: column;
 
-    #Cygame{   
+    #Cygame {
         height: auto;
         width: 50%;
         margin: auto;
@@ -69,11 +85,11 @@ main{
         transition: 0.2s ease;
     }
 
-    #Cygame.active{
+    #Cygame.active {
         opacity: 1;
     }
 
-    .credit{
+    .credit {
         margin-left: auto;
         margin-right: 16px;
         margin-bottom: 4px;
@@ -81,7 +97,7 @@ main{
     }
 }
 
-.transition.add{
+.transition.add {
     left: 0;
 }
 
@@ -106,7 +122,7 @@ main{
     transition: opacity 0.2s ease;
 }
 
-#curseur.fade{
+#curseur.fade {
     opacity: 0;
 }
 
