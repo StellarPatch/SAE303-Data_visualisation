@@ -8,16 +8,26 @@ const sprite = document.querySelector(".sprite");
 const audioGate = document.querySelector("#audio-gate");
 const gate = document.querySelector("#gate");
 var gateStatue = false;
+
 // Initialise la variable en global pour pouvoir clear l'intervale
 var fond;
 const couleurIrons = ["#FFE07C", "#7CEBFF", "#77EF96", null];
-const statistique = document.querySelector("#statistique");
+
+
+const casting = document.querySelector("#casting");
 const inventaire = document.querySelector("#inventaire");
+
 const boutton1 = document.querySelector("#menu>.boutton:nth-child(1)");
 const boutton2 = document.querySelector("#menu>.boutton:nth-child(2)");
 const boutton3 = document.querySelector("#menu>.boutton:nth-child(3)");
 var bouttons = [false, false, false];
 var courseListe = [];
+
+const trackA = "M3180 705.5C3180 1095.14 2468.13 1411 1590 1411C711.867 1411 0 1095.14 0 705.5C0 315.863 711.867 0 1590 0C2468.13 0 3180 315.863 3180 705.5Z";
+const trackB = "M3180 997.501C3180 1387.14 2672.45 1411 1325.4 1411C-21.6578 1411 0.0210806 912.138 0.0210806 522.501C0.0210806 132.864 -21.6578 0 1325.4 0C2672.45 0 3180 607.864 3180 997.501Z";
+const trackC = "M2902.26 306.774C2902.26 755.364 2439.71 1438.5 1092.66 1438.5C-254.399 1438.5 23.763 1019.01 23.763 570.422C456.764 306.773 -254.399 33.9118 1092.66 33.9118C2439.71 33.9118 2902.26 -141.816 2902.26 306.774Z";
+const trackD = "M2902.26 428C2902.26 817.637 2439.71 1411 1092.66 1411C-254.399 1411 23.763 1046.64 23.763 657C23.763 267.363 -254.399 0 1092.66 0C2439.71 0 2902.26 38.3631 2902.26 428Z";
+
 
 (function init() {
     spriteSelection();
@@ -47,14 +57,17 @@ var courseListe = [];
 })();
 
 function main() {
+    // charge les données de la data
+    loadingData();
     bouttonSelection(0);
+    gateChange();
     gate.addEventListener("click", gateChange);
 
     boutton1.addEventListener("click", () => bouttonSelection(0));
     boutton2.addEventListener("click", () => bouttonSelection(1));
     boutton3.addEventListener("click", () => bouttonSelection(2));
 
-    document.querySelectorAll("#statistique>.grid>.character").forEach(e => {
+    document.querySelectorAll("#casting>.grid>.character").forEach(e => {
         e.addEventListener("click", addInventaire)
     });
 
@@ -107,10 +120,10 @@ function spriteAnimation(x) {
 function gateChange(event) {
     if (gateStatue == false) {
         fond = setInterval(background, 1000);
-        document.querySelector("#gate>img").src = "img/assets/gateOpen.png";
+        document.querySelector("#gate>img").src = "img/assets/gateClosed.png";
         audio("audioGate", "play", false);
         audio("lobbyMusic", "play", true);
-        statistique.classList.toggle("active");
+        casting.classList.toggle("active");
         inventaire.classList.toggle("active");
         bouttonDisplay();
         gateStatue = true;
@@ -118,10 +131,10 @@ function gateChange(event) {
     else {
         // Annule l'intervalle
         clearInterval(fond);
-        document.querySelector("#gate>img").src = "img/assets/gateClosed.png";
+        document.querySelector("#gate>img").src = "img/assets/gateOpen.png";
         audio("audioGate", "play", false);
         audio("lobbyMusic", "pause", true);
-        statistique.classList.toggle("active");
+        casting.classList.toggle("active");
         inventaire.classList.toggle("active");
         bouttonDisplay();
         gateStatue = false;
@@ -175,6 +188,7 @@ function bouttonDisplay() {
     // à modifier, utiliser la taille d'un tableau pour gérer plus tard
     for (let i = 1; i <= 3; i++) {
         setTimeout(() => {
+            document.querySelector("#menu>.boutton:nth-child(" + i + ")").classList.remove("selectionner");
             document.querySelector("#menu>.boutton:nth-child(" + i + ")").classList.toggle("active");
         }, timer);
         timer += 100;
@@ -189,7 +203,7 @@ function bouttonSelection(x) {
     // MAJ celui sélectionner pour lui donner sa couleur de fond
     bouttons[x] = true;
 
-    // check tout les bouttons pour changer la couleurs de fond
+    // check tout les bouttons pour changer la taille du boutton
     bouttons.forEach((e, i) => {
         let menu = document.querySelector("#menu>.boutton:nth-child(" + (i + 1) + ")");
         if (e == true) {
@@ -203,9 +217,8 @@ function bouttonSelection(x) {
     dataVisualisation();
 }
 
-function dataVisualisation(event) {
-    if (bouttons[0] == true) {
-        const grid = document.querySelector(".grid");
+function loadingData(){
+    const grid = document.querySelector(".grid");
         var liste = "";
 
         characterInfo.forEach((e, i) => {
@@ -213,6 +226,22 @@ function dataVisualisation(event) {
         });
 
         grid.innerHTML = liste;
+}
+
+function dataVisualisation(event) {
+    if (bouttons[0] == true) {
+        
+    }
+
+    else {
+        if (bouttons[1] == true) {
+
+        } else {
+            if (bouttons[2] == true) {
+
+            }
+
+        }
     }
 }
 

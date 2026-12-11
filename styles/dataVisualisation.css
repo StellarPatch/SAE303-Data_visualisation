@@ -1,3 +1,4 @@
+/* ********* SECTION GLOBAL ******** */
 html {
     cursor: none;
 }
@@ -17,18 +18,49 @@ img {
     width: 100%;
 }
 
+/* ************ SECTION SVG ************ */
+
 .iron {
     z-index: -999;
     animation: iron 5s infinite linear;
 }
 
-#gate {
-    /* position: fixed; */
-    /* bottom: 0; */
-    position: relative;
+/* ***************************** SECTION PRINCIPALE ******************************* */
+
+#visualisation {
     margin: auto;
-    margin-top: calc(100vh - 167px);
-    width: 192px;
+
+    #track {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        /* le conteneur sert de repère pour la course (bulles + motion path) */
+
+        svg {
+            /* 60% de la largeur, mais jamais plus haut que 60% de l'écran
+           (3180 / 1411 = 2.254 = ratio du viewBox) */
+            width: 50vw;
+            height: auto;
+            aspect-ratio: 3180 / 1411;
+            overflow: visible;
+        }
+    }
+}
+
+
+/* BOUTTON POUR SORTIR DU MENU */
+#gate {
+    position: fixed;
+    top: 0;
+    right: 16px;
+    /* position: relative; */
+    margin: auto;
+    /* margin-top: calc(100vh - 167px); */
+
+    width: 96px;
+    background: #000;
     transition: 0.2s;
 }
 
@@ -61,7 +93,8 @@ img {
     animation: stars-bottom 0.5s ease-out;
 }
 
-#statistique {
+/* ****************************** BOUTTON CASTING SECTION *************************************** */
+#casting {
     position: fixed;
     left: 0;
     top: 0;
@@ -88,23 +121,32 @@ img {
 
     .content {
         position: relative;
+        font-family: UDK;
+        font-size: 18px;
+        color: white;
+        /* position: absolute; */
+        top: 0;
+        margin-left: 32px;
+        display: block
     }
 
-    .grid{
+    .grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         grid-template-rows: auto;
         place-items: center;
 
-        margin-top: 128px;
+        margin-top: 8px;
         padding: 8px 8px;
         gap: 8px;
 
-        height: calc(100vh - 150px);
+        height: calc(100vh - 96px);
         overflow-y: scroll;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
     }
 
-    .character{
+    .character {
         height: calc(20vw / 5 - 2px);
         width: calc(20vw / 5 - 2px);
         /* background-image: url("https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d062be63cff04d7b861e3f735c9b0ae0/admiregroove_icon.png"); */
@@ -115,32 +157,48 @@ img {
         transition: 0.2s ease;
     }
 
-    .character:active{
+    .character:active {
         transform: scale(1.1);
     }
 }
 
-#statistique.active {
+#casting.active {
     transform: translateX(0%);
 }
 
-#previousImg{
-    pointer-events: none;
+/* ****************************** BOUTTON PROFIL SECTION *************************************** */
 
-    background: url(../img/UmaIllustration/agnestachyon.webp);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 80%;
+#profil {
+    position: fixed;
+    top: 20%;
+    left: 35%;
+    background: #FFF;
+    border-radius: 4px;
+    height: 45vh;
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
 
-    width: 25vw;
-    height: 67vh;
+    .previousImg {
+        pointer-events: none;
+        width: 40%;
+        height: 80%;
+    }
 
-    position: absolute;
-    bottom: 0;
-    left: 20vw;
+    .information {
+        padding-top: 10%;
+        width: 50%;
+    }
 }
 
-#inventaire{
+/* ****************************** BOUTTON CIRCUIT SECTION *************************************** */
+
+#circuit {}
+
+/* ****************************** INVENTAIRE/SELECTION SECTION *************************************** */
+
+#inventaire {
     position: fixed;
     top: 15vh;
     right: 16px;
@@ -162,7 +220,7 @@ img {
 
     transition: 0.2s ease;
 
-    .character{
+    .character {
         height: 2.75vw;
         width: 2.75vw;
         /* background-image: url("https://images.microcms-assets.io/assets/973fc097984b400db8729642ddff5938/d062be63cff04d7b861e3f735c9b0ae0/admiregroove_icon.png"); */
@@ -173,15 +231,17 @@ img {
         /* animation: spawn 1s ease; */
     }
 
-    .character:hover{
+    .character:hover {
         border: red 1px solid;
     }
 }
 
-#inventaire.active{
+#inventaire.active {
     transform: translateX(0%);
 }
 
+
+/* ****************************** BOUTTONS *************************************** */
 #menu {
     display: flex;
     justify-content: space-around;
@@ -194,6 +254,8 @@ img {
         background: white;
         height: 96px;
         width: 96px;
+        text-align: center;
+        font-family: genos;
 
         border-top-left-radius: 4px;
         border-top-right-radius: 4px;
@@ -202,25 +264,46 @@ img {
         transition: 0.2s ease;
     }
 
+    .boutton:nth-child(1) {
+        background: url(../img/assets/DreamGlitter_icon.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .boutton:nth-child(2) {
+        background: url(../img/assets/Graph_Icon.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .boutton:nth-child(3) {
+        background: url(../img/assets/LongShoes_GameIcon.png);
+        background-size: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
     .active {
         transform: translateY(0);
     }
 
     .selectionner {
-        background: rgb(86, 253, 91);
+        transform: scale(1.1) translateY(-8px);
     }
 }
 
-footer{
+footer {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100vw;
-    height: 192px;
-    background-image: url("../img/assets/rails.png");
-    background-size: 100%;
+    height: 164px;
+    background-image: url("../img/assets/rails.png"), linear-gradient(#000, #000);
+    background-size: 100%, 100% 60%;
     background-repeat: no-repeat;
-    background-position: top;
+    background-position: top, bottom;
     z-index: -1;
 }
 
@@ -314,6 +397,8 @@ footer{
     transform: scale(0);
     animation: onde-clic 0.5s ease-out forwards;
 }
+
+/* ****************************** CUSTOM FONT & ANIMATIONS *************************************** */
 
 @font-face {
     font-family: genos;
