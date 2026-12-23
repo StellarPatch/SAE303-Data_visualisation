@@ -13,14 +13,16 @@ var gateStatue = false;
 var fond;
 const couleurIrons = ["#FFE07C", "#7CEBFF", "#77EF96", null];
 
-
 const casting = document.querySelector("#casting");
+const profil = document.querySelector("#profil");
+const circuit = document.querySelector("#circuit");
 const inventaire = document.querySelector("#inventaire");
 
-const boutton1 = document.querySelector("#menu>.boutton:nth-child(1)");
-const boutton2 = document.querySelector("#menu>.boutton:nth-child(2)");
-const boutton3 = document.querySelector("#menu>.boutton:nth-child(3)");
-var bouttons = [false, false, false];
+// les sections, dans le même ordre que les bouttons du menu
+const sections = [casting, profil, circuit];
+const bouttons = document.querySelectorAll("#menu>.boutton");
+// index du boutton (donc de la section) sélectionné
+var vueActive = 0;
 var courseListe = [];
 
 const trackA = "M3180 705.5C3180 1095.14 2468.13 1411 1590 1411C711.867 1411 0 1095.14 0 705.5C0 315.863 711.867 0 1590 0C2468.13 0 3180 315.863 3180 705.5Z";
@@ -63,9 +65,9 @@ function main() {
     gateChange();
     gate.addEventListener("click", gateChange);
 
-    boutton1.addEventListener("click", () => bouttonSelection(0));
-    boutton2.addEventListener("click", () => bouttonSelection(1));
-    boutton3.addEventListener("click", () => bouttonSelection(2));
+    bouttons.forEach((b, i) => {
+        b.addEventListener("click", () => bouttonSelection(i));
+    });
 
     document.querySelectorAll("#casting>.grid>.character").forEach(e => {
         e.addEventListener("click", addInventaire)
@@ -123,9 +125,12 @@ function gateChange(event) {
         document.querySelector("#gate>img").src = "img/assets/gateClosed.png";
         audio("audioGate", "play", false);
         audio("lobbyMusic", "play", true);
-        casting.classList.toggle("active");
-        inventaire.classList.toggle("active");
-        bouttonDisplay();
+        // repart toujours sur la 1ère section (Casting) avec son boutton sélectionné
+        vueActive = 0;
+        marquerBoutton(vueActive);
+        afficherSection(vueActive);
+        inventaire.classList.add("active");
+        bouttonDisplay(true);
         gateStatue = true;
     }
     else {
@@ -134,9 +139,12 @@ function gateChange(event) {
         document.querySelector("#gate>img").src = "img/assets/gateOpen.png";
         audio("audioGate", "play", false);
         audio("lobbyMusic", "pause", true);
-        casting.classList.toggle("active");
-        inventaire.classList.toggle("active");
-        bouttonDisplay();
+        // cache toutes les sections + l'inventaire + les bouttons
+        // et retire la classe "selectionner" de tous les bouttons
+        marquerBoutton(null);
+        afficherSection(null);
+        inventaire.classList.remove("active");
+        bouttonDisplay(false);
         gateStatue = false;
     }
 }
@@ -183,54 +191,57 @@ function background() {
 }
 
 // fait apparaitre les bouttons avec du délais
-function bouttonDisplay() {
-    let timer = 0
-    // à modifier, utiliser la taille d'un tableau pour gérer plus tard
-    for (let i = 1; i <= 3; i++) {
+function bouttonDisplay(afficher) {
+    bouttons.forEach((b, i) => {
         setTimeout(() => {
-            document.querySelector("#menu>.boutton:nth-child(" + i + ")").classList.remove("selectionner");
-            document.querySelector("#menu>.boutton:nth-child(" + i + ")").classList.toggle("active");
-        }, timer);
-        timer += 100;
-    }
+            // on impose l'état (et pas de toggle) pour éviter les décalages
+            b.classList.toggle("active", afficher);
+        }, i * 100);
+    });
+}
+
+
+// affiche uniquement la section d'index x (null = toutes cachées)
+function afficherSection(x) {
+    sections.forEach((section, i) => {
+        section.classList.toggle("active", i === x);
+    });
 }
 
 function bouttonSelection(x) {
 
-    // réinitialise la valeur des boutons
-    bouttons = [false, false, false];
+    vueActive = x;
+    marquerBoutton(x);
 
-    // MAJ celui sélectionner pour lui donner sa couleur de fond
-    bouttons[x] = true;
-
-    // check tout les bouttons pour changer la taille du boutton
-    bouttons.forEach((e, i) => {
-        let menu = document.querySelector("#menu>.boutton:nth-child(" + (i + 1) + ")");
-        if (e == true) {
-            menu.classList.add("selectionner");
-        }
-        else {
-            menu.classList.remove("selectionner");
-        }
-    });
+    // si la porte est ouverte, on change de section tout de suite
+    if (gateStatue) {
+        afficherSection(x);
+    }
 
     dataVisualisation();
 }
 
-function loadingData(){
+// donne la classe "selectionner" au boutton x et la retire aux autres (null = aucun)
+function marquerBoutton(x) {
+    bouttons.forEach((b, i) => {
+        b.classList.toggle("selectionner", i === x);
+    });
+}
+
+function loadingData() {
     const grid = document.querySelector(".grid");
-        var liste = "";
+    var liste = "";
 
-        characterInfo.forEach((e, i) => {
-            liste += '<div id="' + e["preferred_url"] + '" class="character" style="background-image: url(' + e["sns_icon"] + ');"></div>'
-        });
+    characterInfo.forEach((e, i) => {
+        liste += '<div id="' + e["preferred_url"] + '" class="character" style="background-image: url(' + e["sns_icon"] + ');"></div>'
+    });
 
-        grid.innerHTML = liste;
+    grid.innerHTML = liste;
 }
 
 function dataVisualisation(event) {
     if (bouttons[0] == true) {
-        
+
     }
 
     else {

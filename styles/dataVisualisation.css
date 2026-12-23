@@ -196,6 +196,23 @@ img {
 
 #circuit {}
 
+/* ****** PROFIL + CIRCUIT : cachés par défaut, affichés avec .active ****** */
+
+#profil,
+#circuit {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+#profil.active,
+#circuit.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
 /* ****************************** INVENTAIRE/SELECTION SECTION *************************************** */
 
 #inventaire {
