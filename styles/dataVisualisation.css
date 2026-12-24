@@ -194,7 +194,56 @@ img {
 
 /* ****************************** BOUTTON CIRCUIT SECTION *************************************** */
 
-#circuit {}
+#circuit {
+    position: fixed;
+    top: 5%;
+    left: 5%;
+    width: 15%;
+    min-height: 20vh;
+    box-sizing: border-box;
+    padding: 16px;
+
+    background: #FFF;
+    border-radius: 4px;
+    font-family: genos;
+
+    h3 {
+        margin: 0 0 12px;
+        text-align: center;
+    }
+
+    .liste-circuits {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .choix {
+        box-sizing: border-box;
+        padding: 8px;
+        text-align: center;
+
+        border: 2px solid #d5d9ee;
+        border-radius: 8px;
+        transition: 0.2s ease;
+    }
+
+    .choix svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .choix:hover {
+        border-color: #77EF96;
+        transform: translateY(-2px);
+    }
+
+    .choix.choisi {
+        border-color: #77EF96;
+        background: #effff3;
+    }
+}
 
 /* ****** PROFIL + CIRCUIT : cachés par défaut, affichés avec .active ****** */
 

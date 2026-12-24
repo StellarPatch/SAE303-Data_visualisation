@@ -29,6 +29,14 @@ const trackA = "M3180 705.5C3180 1095.14 2468.13 1411 1590 1411C711.867 1411 0 1
 const trackB = "M3180 997.501C3180 1387.14 2672.45 1411 1325.4 1411C-21.6578 1411 0.0210806 912.138 0.0210806 522.501C0.0210806 132.864 -21.6578 0 1325.4 0C2672.45 0 3180 607.864 3180 997.501Z";
 const trackC = "M2902.26 306.774C2902.26 755.364 2439.71 1438.5 1092.66 1438.5C-254.399 1438.5 23.763 1019.01 23.763 570.422C456.764 306.773 -254.399 33.9118 1092.66 33.9118C2439.71 33.9118 2902.26 -141.816 2902.26 306.774Z";
 const trackD = "M2902.26 428C2902.26 817.637 2439.71 1411 1092.66 1411C-254.399 1411 23.763 1046.64 23.763 657C23.763 267.363 -254.399 0 1092.66 0C2439.71 0 2902.26 38.3631 2902.26 428Z";
+const tracks = [trackA, trackB, trackC, trackD];
+// le <path> de la piste et celui du masque doivent toujours avoir le même "d"
+const piste = document.querySelector("#piste");
+const pisteMasque = document.querySelector("#piste-masque");
+// formes actuelles (liste de nombres du path) + animation en cours
+var nombresPiste = nombresDepuisPath(trackA);
+var morphAnim = null;
+const MORPH_DUREE = 800;
 
 
 (function init() {
@@ -61,6 +69,7 @@ const trackD = "M2902.26 428C2902.26 817.637 2439.71 1411 1092.66 1411C-254.399 
 function main() {
     // charge les données de la data
     loadingData();
+    creerChoixCircuits();
     bouttonSelection(0);
     gateChange();
     gate.addEventListener("click", gateChange);
@@ -310,4 +319,81 @@ function audio(id, methode, loop) {
     if (methode == "pause") {
         a.pause();
     }
+}
+
+// ------------------------------ CIRCUIT / MORPH ------------------------------
+
+// récupère tous les nombres d'un path ("M3180 705.5C..." => [3180, 705.5, ...])
+// les 4 tracks ont la même structure (M + 4 C + Z), donc le même nombre de valeurs
+function nombresDepuisPath(d) {
+    return d.match(/-?\d+\.?\d*/g).map(Number);
+}
+
+// reconstruit un path à partir de la liste de nombres
+function pathDepuisNombres(n) {
+    let d = "M" + n[0] + " " + n[1];
+    for (let i = 2; i < n.length; i += 6) {
+        d += "C" + n[i] + " " + n[i + 1] + " " + n[i + 2] + " " + n[i + 3] + " " + n[i + 4] + " " + n[i + 5];
+    }
+    return d + "Z";
+}
+
+// crée une miniature cliquable par circuit dans la section #circuit
+function creerChoixCircuits() {
+    const liste = document.querySelector("#circuit>.liste-circuits");
+
+    tracks.forEach((d, i) => {
+        const choix = document.createElement("div");
+        choix.classList.add("choix");
+        choix.dataset.index = i;
+        choix.innerHTML = '<svg viewBox="-300 -200 3500 1800"><path d="' + d + '" fill="none" stroke="#83FE00" stroke-width="170" /></svg>'
+            + '<span>Circuit ' + "ABCD"[i] + '</span>';
+        liste.appendChild(choix);
+    });
+
+    // un seul listener sur la liste (délégation)
+    liste.addEventListener("click", event => {
+        const choix = event.target.closest(".choix");
+        if (choix) {
+            morphVersPiste(Number(choix.dataset.index));
+        }
+    });
+
+    marquerCircuit(0);
+}
+
+// met la classe "choisi" sur la miniature x
+function marquerCircuit(x) {
+    document.querySelectorAll("#circuit .choix").forEach((c, i) => {
+        c.classList.toggle("choisi", i === x);
+    });
+}
+
+// anime la piste de sa forme actuelle vers tracks[index]
+function morphVersPiste(index) {
+    marquerCircuit(index);
+
+    // repart de la forme actuelle (même si un morph est déjà en cours)
+    cancelAnimationFrame(morphAnim);
+    const depart = nombresPiste.slice();
+    const arrivee = nombresDepuisPath(tracks[index]);
+    const debut = performance.now();
+
+    function etape(maintenant) {
+        const t = Math.min((maintenant - debut) / MORPH_DUREE, 1);
+        // easeInOutCubic
+        const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        nombresPiste = depart.map((v, i) => v + (arrivee[i] - v) * e);
+
+        const d = pathDepuisNombres(nombresPiste);
+        piste.setAttribute("d", d);
+        pisteMasque.setAttribute("d", d);
+
+        if (t < 1) {
+            morphAnim = requestAnimationFrame(etape);
+        }
+    }
+
+    morphAnim = requestAnimationFrame(etape);
 }
